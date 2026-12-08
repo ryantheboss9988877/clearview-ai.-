@@ -59,12 +59,14 @@ button,select,.filelabel {
   background:#1b1b1b;
   border:1px solid #555;
   border-radius:12px;
-  padding:12px;
+  padding:14px 12px;
   cursor:pointer;
+  min-height:50px;
 }
 button:focus,select:focus,.filelabel:focus {
   outline:3px solid var(--accent);
-  outline-offset:2px;
+  outline-offset:3px;
+  border-color:var(--accent);
 }
 button.active,button.primary {
   background:var(--accent);
@@ -155,7 +157,7 @@ footer {
 
 <header>
   <div class="brand">CLEARVIEW<span> AI</span></div>
-  <div class="tag">TEST BUILD 0.3</div>
+  <div class="tag">TEST BUILD 0.4</div>
 </header>
 
 <nav aria-label="App sections">
@@ -169,15 +171,19 @@ footer {
   <div class="panel">
     <h1>Reading assistant</h1>
     <p>Paste or type text, then listen to it out loud.</p>
+
     <textarea id="source" placeholder="Paste text here…">Welcome to ClearView AI. This is your personal reading assistant. Paste text here and press Read aloud to hear it spoken.</textarea>
+
     <div class="row">
       <button class="primary" id="speak">▶ Read aloud</button>
-      <button id="stop">■ Stop</button>
+      <button id="stop">■ Stop reading</button>
     </div>
+
     <div class="row">
       <button id="slower">− Slower</button>
       <button id="faster">+ Faster</button>
     </div>
+
     <div class="status" id="readStatus" aria-live="polite"></div>
   </div>
 
@@ -193,13 +199,17 @@ footer {
   <div class="panel">
     <h1>Scan a page</h1>
     <p>Choose a photo of a page. Text recognition runs in your browser.</p>
+
     <label class="filelabel" for="photo">📷 Choose / take a photo</label>
     <input id="photo" type="file" accept="image/*" capture="environment">
+
     <img id="scanPreview" alt="Selected page preview">
+
     <div class="row">
       <button class="primary" id="ocr">Extract text</button>
       <button id="clearScan">Clear</button>
     </div>
+
     <div class="status" id="scanStatus" aria-live="polite"></div>
   </div>
 
@@ -214,10 +224,14 @@ footer {
   <div class="panel">
     <h1>Make it easier</h1>
     <p>This starter version creates a short extractive summary. It does not yet use an AI model.</p>
+
     <textarea id="simpleInput" placeholder="Paste a paragraph or article…"></textarea>
+
     <button class="primary" id="summarize" style="width:100%;margin-top:9px">Create short summary</button>
+
     <div class="status" id="simpleStatus" aria-live="polite"></div>
   </div>
+
   <div class="panel">
     <h2>Simple version</h2>
     <div class="output" id="simpleOutput">Your summary will appear here.</div>
@@ -228,6 +242,7 @@ footer {
   <div class="panel">
     <h1>Translate text</h1>
     <p>Uses the MyMemory translation service. Internet connection required.</p>
+
     <label for="targetLang">Translate into</label>
     <select id="targetLang">
       <option value="es">Spanish</option>
@@ -240,10 +255,14 @@ footer {
       <option value="zh-CN">Chinese</option>
       <option value="en">English</option>
     </select>
+
     <textarea id="translateInput" placeholder="Paste text to translate…" style="margin-top:10px"></textarea>
+
     <button class="primary" id="translateBtn" style="width:100%;margin-top:9px">Translate</button>
+
     <div class="status" id="translateStatus" aria-live="polite"></div>
   </div>
+
   <div class="panel">
     <h2>Translation</h2>
     <div class="output" id="translation">Your translation will appear here.</div>
@@ -259,18 +278,24 @@ footer {
 <script>
 const tabs=[...document.querySelectorAll('[data-tab]')];
 
+// Tabs change ONLY when their buttons are selected.
+// Left/right keyboard navigation no longer changes tabs.
 function showTab(name) {
   document.querySelectorAll('.view').forEach(v=>{
     v.hidden=v.id!==name;
   });
+
   tabs.forEach(b=>{
     b.classList.toggle('active',b.dataset.tab===name);
   });
+
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 tabs.forEach(b=>{
-  b.addEventListener('click',()=>showTab(b.dataset.tab));
+  b.addEventListener('click',()=>{
+    showTab(b.dataset.tab);
+  });
 });
 
 let rate=1;
@@ -281,16 +306,21 @@ function speak(text,status) {
     status.textContent='Speech is not supported in this browser.';
     return;
   }
+
   if(!text.trim()) {
     status.textContent='Add some text first.';
     return;
   }
+
   speechSynthesis.cancel();
+
   const u=new SpeechSynthesisUtterance(text);
   u.rate=rate;
+
   u.onstart=()=>status.textContent='Reading…';
   u.onend=()=>status.textContent='Finished.';
   u.onerror=()=>status.textContent='Could not play speech.';
+
   speechSynthesis.speak(u);
 }
 
@@ -330,6 +360,7 @@ let selectedImage=null;
 
 document.getElementById('photo').onchange=e=>{
   selectedImage=e.target.files[0];
+
   const img=document.getElementById('scanPreview');
 
   if(selectedImage) {
@@ -354,6 +385,7 @@ document.getElementById('ocr').onclick=async()=>{
 
   try {
     status.textContent='Recognizing text…';
+
     const result=await Tesseract.recognize(selectedImage,'eng',{
       logger:m=>{
         if(m.status==='recognizing text') {
@@ -361,8 +393,10 @@ document.getElementById('ocr').onclick=async()=>{
         }
       }
     });
+
     document.getElementById('ocrText').value=result.data.text;
     status.textContent='Scan complete.';
+
   } catch(err) {
     status.textContent='Could not read this photo. Try a clearer, well-lit image.';
   }
@@ -397,7 +431,11 @@ document.getElementById('summarize').onclick=()=>{
 
   let result=cleaned.length<=2
     ? cleaned.join(' ')
-    : [cleaned[0],cleaned[Math.floor((cleaned.length-1)/2)],cleaned[cleaned.length-1]].join(' ');
+    : [
+        cleaned[0],
+        cleaned[Math.floor((cleaned.length-1)/2)],
+        cleaned[cleaned.length-1]
+      ].join(' ');
 
   out.textContent=result;
   status.textContent='Short extract created. This is not an AI-generated summary yet.';
@@ -426,15 +464,18 @@ document.getElementById('translateBtn').onclick=async()=>{
       encodeURIComponent(document.getElementById('targetLang').value);
 
     const r=await fetch(url);
+
     if(!r.ok) throw new Error('Translation service unavailable');
 
     const data=await r.json();
+
     if(data.responseStatus!==200) {
       throw new Error(data.responseDetails||'Translation unavailable');
     }
 
     out.textContent=data.responseData.translatedText;
     status.textContent='Translation ready.';
+
   } catch(e) {
     status.textContent='Translation failed: '+e.message;
   }
@@ -447,29 +488,10 @@ document.getElementById('readTranslation').onclick=()=>{
   );
 };
 
-// LEFT AND RIGHT NAVIGATION FIX:
-// Only switch tabs when the user is at the very top of the page.
-// Elsewhere, left/right controls will not change tabs.
+// Escape stops speech. No left/right tab switching is attached.
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape') {
     speechSynthesis.cancel();
-    return;
-  }
-
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight') {
-    const active=document.activeElement;
-    const typing=active &&
-      ['TEXTAREA','INPUT','SELECT'].includes(active.tagName);
-
-    if(typing) return;
-
-    if(window.scrollY<=8) {
-      const i=tabs.findIndex(b=>b.classList.contains('active'));
-      const next=(i+(e.key==='ArrowRight'?1:3))%tabs.length;
-      showTab(tabs[next].dataset.tab);
-    } else {
-      e.preventDefault();
-    }
   }
 });
 </script>
