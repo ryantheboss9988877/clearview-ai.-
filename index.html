@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,170 +6,471 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050505">
 <title>ClearView AI</title>
+
 <style>
-:root{--bg:#050505;--panel:#151515;--line:#454545;--fg:#fff;--muted:#c4c4c4;--accent:#c9ff45}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 system-ui,Arial,sans-serif}
-main{width:min(100%,760px);margin:auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px 0 13px;margin-bottom:14px}
-.brand{font-size:23px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--accent)}
-.tag{font-size:11px;color:var(--accent);border:1px solid var(--accent);padding:4px 7px;border-radius:99px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
-button,select,.filelabel{font:inherit;color:var(--fg);background:#1b1b1b;border:1px solid #555;border-radius:12px;padding:12px;cursor:pointer}
-button:focus,select:focus,.filelabel:focus{outline:3px solid var(--accent);outline-offset:2px}
-button.active{background:var(--accent);color:#080808;border-color:var(--accent);font-weight:800}
-button.primary{background:var(--accent);color:#080808;border-color:var(--accent);font-weight:800}
-button:disabled{opacity:.45;cursor:default}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-h1{font-size:23px;margin:0 0 7px}h2{font-size:17px;margin:0 0 9px}
-p{margin:7px 0;color:var(--muted)}
-textarea{width:100%;min-height:150px;resize:vertical;background:#080808;color:white;border:1px solid #666;border-radius:12px;padding:12px;font:inherit;font-size:18px;line-height:1.55}
-textarea:focus{outline:3px solid var(--accent);border-color:var(--accent)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1}
-.small{font-size:13px;color:var(--muted)}.status{min-height:24px;color:var(--accent);font-size:14px;margin-top:8px}
-.output{white-space:pre-wrap;font-size:20px;line-height:1.6;color:white}
-label{display:block;font-size:14px;color:var(--muted);margin:8px 0 5px}
-input[type=file]{display:none}
-select{width:100%;padding:12px}
-footer{color:#999;font-size:12px;text-align:center;padding:12px}
-#scanPreview{max-width:100%;max-height:180px;display:none;margin-top:10px;border-radius:10px}
-@media(min-width:650px){main{padding:24px}.output{font-size:23px}}
+:root {
+  --bg:#050505;
+  --panel:#151515;
+  --line:#454545;
+  --fg:#fff;
+  --muted:#c4c4c4;
+  --accent:#c9ff45;
+}
+* {box-sizing:border-box}
+html {overflow-x:hidden}
+body {
+  margin:0;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--fg);
+  font:17px/1.45 system-ui,Arial,sans-serif;
+}
+main {
+  width:min(100%,760px);
+  margin:auto;
+  padding:16px;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:4px 0 13px;
+  margin-bottom:14px;
+}
+.brand {font-size:23px;font-weight:800}
+.brand span {color:var(--accent)}
+.tag {
+  font-size:11px;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  padding:4px 7px;
+  border-radius:99px;
+}
+nav {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-bottom:14px;
+}
+button,select,.filelabel {
+  font:inherit;
+  color:var(--fg);
+  background:#1b1b1b;
+  border:1px solid #555;
+  border-radius:12px;
+  padding:12px;
+  cursor:pointer;
+}
+button:focus,select:focus,.filelabel:focus {
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+}
+button.active,button.primary {
+  background:var(--accent);
+  color:#080808;
+  border-color:var(--accent);
+  font-weight:800;
+}
+button:disabled {opacity:.45}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:12px;
+}
+h1 {font-size:23px;margin:0 0 7px}
+h2 {font-size:17px;margin:0 0 9px}
+p {margin:7px 0;color:var(--muted)}
+textarea {
+  width:100%;
+  min-height:150px;
+  resize:vertical;
+  background:#080808;
+  color:white;
+  border:1px solid #666;
+  border-radius:12px;
+  padding:12px;
+  font:inherit;
+  font-size:18px;
+  line-height:1.55;
+}
+textarea:focus {
+  outline:3px solid var(--accent);
+  border-color:var(--accent);
+}
+.row {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.row>* {flex:1}
+.small {font-size:13px;color:var(--muted)}
+.status {
+  min-height:24px;
+  color:var(--accent);
+  font-size:14px;
+  margin-top:8px;
+}
+.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:20px;
+  line-height:1.6;
+  color:white;
+}
+label {
+  display:block;
+  font-size:14px;
+  color:var(--muted);
+  margin:8px 0 5px;
+}
+input[type=file] {display:none}
+select {width:100%;padding:12px}
+footer {
+  color:#999;
+  font-size:12px;
+  text-align:center;
+  padding:12px;
+}
+#scanPreview {
+  max-width:100%;
+  max-height:180px;
+  display:none;
+  margin-top:10px;
+  border-radius:10px;
+}
+[hidden] {display:none!important}
+@media(min-width:650px) {
+  main {padding:24px}
+  .output {font-size:23px}
+}
 </style>
 </head>
+
 <body>
 <main>
-<header><div class="brand">CLEARVIEW<span> AI</span></div><div class="tag">TEST BUILD 0.2</div></header>
+
+<header>
+  <div class="brand">CLEARVIEW<span> AI</span></div>
+  <div class="tag">TEST BUILD 0.3</div>
+</header>
+
 <nav aria-label="App sections">
-<button class="active" data-tab="read">Read</button>
-<button data-tab="scan">Scan</button>
-<button data-tab="simple">Simplify</button>
-<button data-tab="translate">Translate</button>
+  <button class="active" data-tab="read">Read</button>
+  <button data-tab="scan">Scan</button>
+  <button data-tab="simple">Simplify</button>
+  <button data-tab="translate">Translate</button>
 </nav>
 
 <section id="read" class="view">
-<div class="panel">
-<h1>Reading assistant</h1>
-<p>Paste or type text, then listen to it out loud.</p>
-<textarea id="source" placeholder="Paste text here…">Welcome to ClearView AI. This is your personal reading assistant. Paste text here and press Read aloud to hear it spoken.</textarea>
-<div class="row">
-<button class="primary" id="speak">▶ Read aloud</button>
-<button id="stop">■ Stop</button>
-</div>
-<div class="row">
-<button id="slower">− Slower</button><button id="faster">+ Faster</button>
-</div>
-<div class="status" id="readStatus" aria-live="polite"></div>
-</div>
-<div class="panel">
-<h2>Display text size</h2>
-<label for="fontSize">Text size: <span id="fontLabel">20</span> px</label>
-<input id="fontSize" type="range" min="16" max="32" value="20" style="width:100%">
-<div class="output" id="preview">Your text will appear here.</div>
-</div>
+  <div class="panel">
+    <h1>Reading assistant</h1>
+    <p>Paste or type text, then listen to it out loud.</p>
+    <textarea id="source" placeholder="Paste text here…">Welcome to ClearView AI. This is your personal reading assistant. Paste text here and press Read aloud to hear it spoken.</textarea>
+    <div class="row">
+      <button class="primary" id="speak">▶ Read aloud</button>
+      <button id="stop">■ Stop</button>
+    </div>
+    <div class="row">
+      <button id="slower">− Slower</button>
+      <button id="faster">+ Faster</button>
+    </div>
+    <div class="status" id="readStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Display text size</h2>
+    <label for="fontSize">Text size: <span id="fontLabel">20</span> px</label>
+    <input id="fontSize" type="range" min="16" max="32" value="20" style="width:100%">
+    <div class="output" id="preview">Your text will appear here.</div>
+  </div>
 </section>
 
 <section id="scan" class="view" hidden>
-<div class="panel">
-<h1>Scan a page</h1>
-<p>Choose a photo of a page or use your phone camera. Text recognition runs in your browser using Tesseract.js.</p>
-<label class="filelabel" for="photo">📷 Choose / take a photo</label>
-<input id="photo" type="file" accept="image/*" capture="environment">
-<img id="scanPreview" alt="Selected page preview">
-<div class="row"><button class="primary" id="ocr">Extract text</button><button id="clearScan">Clear</button></div>
-<div class="status" id="scanStatus" aria-live="polite"></div>
-</div>
-<div class="panel">
-<h2>Recognized text</h2>
-<textarea id="ocrText" placeholder="Your scanned text will appear here…"></textarea>
-<button class="primary" id="useOcr" style="width:100%;margin-top:8px">Use this text in Reader</button>
-</div>
+  <div class="panel">
+    <h1>Scan a page</h1>
+    <p>Choose a photo of a page. Text recognition runs in your browser.</p>
+    <label class="filelabel" for="photo">📷 Choose / take a photo</label>
+    <input id="photo" type="file" accept="image/*" capture="environment">
+    <img id="scanPreview" alt="Selected page preview">
+    <div class="row">
+      <button class="primary" id="ocr">Extract text</button>
+      <button id="clearScan">Clear</button>
+    </div>
+    <div class="status" id="scanStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Recognized text</h2>
+    <textarea id="ocrText" placeholder="Your scanned text will appear here…"></textarea>
+    <button class="primary" id="useOcr" style="width:100%;margin-top:8px">Use this text in Reader</button>
+  </div>
 </section>
 
 <section id="simple" class="view" hidden>
-<div class="panel">
-<h1>Make it easier</h1>
-<p>This starter version creates a short extractive summary in your browser. It does not yet use a cloud AI model.</p>
-<textarea id="simpleInput" placeholder="Paste a paragraph or article…"></textarea>
-<button class="primary" id="summarize" style="width:100%;margin-top:9px">Create short summary</button>
-<div class="status" id="simpleStatus" aria-live="polite"></div>
-</div>
-<div class="panel"><h2>Simple version</h2><div class="output" id="simpleOutput">Your summary will appear here.</div></div>
+  <div class="panel">
+    <h1>Make it easier</h1>
+    <p>This starter version creates a short extractive summary. It does not yet use an AI model.</p>
+    <textarea id="simpleInput" placeholder="Paste a paragraph or article…"></textarea>
+    <button class="primary" id="summarize" style="width:100%;margin-top:9px">Create short summary</button>
+    <div class="status" id="simpleStatus" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <h2>Simple version</h2>
+    <div class="output" id="simpleOutput">Your summary will appear here.</div>
+  </div>
 </section>
 
 <section id="translate" class="view" hidden>
-<div class="panel">
-<h1>Translate text</h1>
-<p>Uses the MyMemory translation service. Internet connection required; free-service limits apply.</p>
-<label for="targetLang">Translate into</label>
-<select id="targetLang">
-<option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option>
-<option value="it">Italian</option><option value="pt">Portuguese</option><option value="ja">Japanese</option>
-<option value="ko">Korean</option><option value="zh-CN">Chinese</option><option value="en">English</option>
-</select>
-<textarea id="translateInput" placeholder="Paste text to translate…" style="margin-top:10px"></textarea>
-<button class="primary" id="translateBtn" style="width:100%;margin-top:9px">Translate</button>
-<div class="status" id="translateStatus" aria-live="polite"></div>
-</div>
-<div class="panel"><h2>Translation</h2><div class="output" id="translation">Your translation will appear here.</div>
-<button id="readTranslation" style="width:100%;margin-top:10px">▶ Read translation aloud</button></div>
+  <div class="panel">
+    <h1>Translate text</h1>
+    <p>Uses the MyMemory translation service. Internet connection required.</p>
+    <label for="targetLang">Translate into</label>
+    <select id="targetLang">
+      <option value="es">Spanish</option>
+      <option value="fr">French</option>
+      <option value="de">German</option>
+      <option value="it">Italian</option>
+      <option value="pt">Portuguese</option>
+      <option value="ja">Japanese</option>
+      <option value="ko">Korean</option>
+      <option value="zh-CN">Chinese</option>
+      <option value="en">English</option>
+    </select>
+    <textarea id="translateInput" placeholder="Paste text to translate…" style="margin-top:10px"></textarea>
+    <button class="primary" id="translateBtn" style="width:100%;margin-top:9px">Translate</button>
+    <div class="status" id="translateStatus" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <h2>Translation</h2>
+    <div class="output" id="translation">Your translation will appear here.</div>
+    <button id="readTranslation" style="width:100%;margin-top:10px">▶ Read translation aloud</button>
+  </div>
 </section>
-<footer>ClearView AI · Prototype · Keep private or sensitive documents off untrusted services.</footer>
+
+<footer>ClearView AI · Prototype · Keep private documents off untrusted services.</footer>
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
 <script>
 const tabs=[...document.querySelectorAll('[data-tab]')];
-function showTab(name){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==name);tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));}
-tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+function showTab(name) {
+  document.querySelectorAll('.view').forEach(v=>{
+    v.hidden=v.id!==name;
+  });
+  tabs.forEach(b=>{
+    b.classList.toggle('active',b.dataset.tab===name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+tabs.forEach(b=>{
+  b.addEventListener('click',()=>showTab(b.dataset.tab));
+});
+
 let rate=1;
 const source=document.getElementById('source');
-function speak(text,status){if(!('speechSynthesis'in window)){status.textContent='Speech is not supported in this browser.';return}
-if(!text.trim()){status.textContent='Add some text first.';return}
-speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=rate;u.onstart=()=>status.textContent='Reading…';u.onend=()=>status.textContent='Finished.';u.onerror=()=>status.textContent='Could not play speech.';speechSynthesis.speak(u);}
-document.getElementById('speak').onclick=()=>speak(source.value,document.getElementById('readStatus'));
-document.getElementById('stop').onclick=()=>{speechSynthesis.cancel();document.getElementById('readStatus').textContent='Stopped.'};
-document.getElementById('slower').onclick=()=>{rate=Math.max(.65,rate-.15);document.getElementById('readStatus').textContent='Speech speed: '+rate.toFixed(2)};
-document.getElementById('faster').onclick=()=>{rate=Math.min(1.6,rate+.15);document.getElementById('readStatus').textContent='Speech speed: '+rate.toFixed(2)};
-const fs=document.getElementById('fontSize'),preview=document.getElementById('preview');
-function updatePreview(){preview.textContent=source.value||'Your text will appear here.';preview.style.fontSize=fs.value+'px';document.getElementById('fontLabel').textContent=fs.value}
-source.addEventListener('input',updatePreview);fs.oninput=updatePreview;updatePreview();
+
+function speak(text,status) {
+  if(!('speechSynthesis' in window)) {
+    status.textContent='Speech is not supported in this browser.';
+    return;
+  }
+  if(!text.trim()) {
+    status.textContent='Add some text first.';
+    return;
+  }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=rate;
+  u.onstart=()=>status.textContent='Reading…';
+  u.onend=()=>status.textContent='Finished.';
+  u.onerror=()=>status.textContent='Could not play speech.';
+  speechSynthesis.speak(u);
+}
+
+document.getElementById('speak').onclick=()=>{
+  speak(source.value,document.getElementById('readStatus'));
+};
+
+document.getElementById('stop').onclick=()=>{
+  speechSynthesis.cancel();
+  document.getElementById('readStatus').textContent='Stopped.';
+};
+
+document.getElementById('slower').onclick=()=>{
+  rate=Math.max(.65,rate-.15);
+  document.getElementById('readStatus').textContent='Speech speed: '+rate.toFixed(2);
+};
+
+document.getElementById('faster').onclick=()=>{
+  rate=Math.min(1.6,rate+.15);
+  document.getElementById('readStatus').textContent='Speech speed: '+rate.toFixed(2);
+};
+
+const fs=document.getElementById('fontSize');
+const preview=document.getElementById('preview');
+
+function updatePreview() {
+  preview.textContent=source.value||'Your text will appear here.';
+  preview.style.fontSize=fs.value+'px';
+  document.getElementById('fontLabel').textContent=fs.value;
+}
+
+source.addEventListener('input',updatePreview);
+fs.oninput=updatePreview;
+updatePreview();
 
 let selectedImage=null;
-document.getElementById('photo').onchange=e=>{selectedImage=e.target.files[0];const img=document.getElementById('scanPreview');if(selectedImage){img.src=URL.createObjectURL(selectedImage);img.style.display='block';document.getElementById('scanStatus').textContent='Photo ready.'}};
-document.getElementById('ocr').onclick=async()=>{
- const status=document.getElementById('scanStatus');if(!selectedImage){status.textContent='Choose a photo first.';return}
- if(!window.Tesseract){status.textContent='Text recognition library did not load. Check your internet connection.';return}
- try{status.textContent='Recognizing text… this may take a moment.';const result=await Tesseract.recognize(selectedImage,'eng',{logger:m=>{if(m.status==='recognizing text')status.textContent='Recognizing… '+Math.round((m.progress||0)*100)+'%'}});document.getElementById('ocrText').value=result.data.text;status.textContent='Scan complete.'}
- catch(err){status.textContent='Could not read this photo. Try a clearer, well-lit image.'}
+
+document.getElementById('photo').onchange=e=>{
+  selectedImage=e.target.files[0];
+  const img=document.getElementById('scanPreview');
+
+  if(selectedImage) {
+    img.src=URL.createObjectURL(selectedImage);
+    img.style.display='block';
+    document.getElementById('scanStatus').textContent='Photo ready.';
+  }
 };
-document.getElementById('clearScan').onclick=()=>{selectedImage=null;document.getElementById('photo').value='';document.getElementById('scanPreview').style.display='none';document.getElementById('ocrText').value='';document.getElementById('scanStatus').textContent='Cleared.'};
-document.getElementById('useOcr').onclick=()=>{source.value=document.getElementById('ocrText').value;updatePreview();showTab('read')};
+
+document.getElementById('ocr').onclick=async()=>{
+  const status=document.getElementById('scanStatus');
+
+  if(!selectedImage) {
+    status.textContent='Choose a photo first.';
+    return;
+  }
+
+  if(!window.Tesseract) {
+    status.textContent='Text recognition library did not load. Check your internet connection.';
+    return;
+  }
+
+  try {
+    status.textContent='Recognizing text…';
+    const result=await Tesseract.recognize(selectedImage,'eng',{
+      logger:m=>{
+        if(m.status==='recognizing text') {
+          status.textContent='Recognizing… '+Math.round((m.progress||0)*100)+'%';
+        }
+      }
+    });
+    document.getElementById('ocrText').value=result.data.text;
+    status.textContent='Scan complete.';
+  } catch(err) {
+    status.textContent='Could not read this photo. Try a clearer, well-lit image.';
+  }
+};
+
+document.getElementById('clearScan').onclick=()=>{
+  selectedImage=null;
+  document.getElementById('photo').value='';
+  document.getElementById('scanPreview').style.display='none';
+  document.getElementById('ocrText').value='';
+  document.getElementById('scanStatus').textContent='Cleared.';
+};
+
+document.getElementById('useOcr').onclick=()=>{
+  source.value=document.getElementById('ocrText').value;
+  updatePreview();
+  showTab('read');
+};
 
 document.getElementById('summarize').onclick=()=>{
- const text=document.getElementById('simpleInput').value.trim(),out=document.getElementById('simpleOutput'),status=document.getElementById('simpleStatus');
- if(!text){status.textContent='Paste some text first.';return}
- const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
- const cleaned=sentences.map(s=>s.trim()).filter(Boolean);
- let result=cleaned.length<=2?cleaned.join(' '):[cleaned[0],cleaned[Math.floor((cleaned.length-1)/2)],cleaned[cleaned.length-1]].join(' ');
- out.textContent=result;status.textContent='Short extract created. This is not an AI-generated summary yet.';
+  const text=document.getElementById('simpleInput').value.trim();
+  const out=document.getElementById('simpleOutput');
+  const status=document.getElementById('simpleStatus');
+
+  if(!text) {
+    status.textContent='Paste some text first.';
+    return;
+  }
+
+  const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+  const cleaned=sentences.map(s=>s.trim()).filter(Boolean);
+
+  let result=cleaned.length<=2
+    ? cleaned.join(' ')
+    : [cleaned[0],cleaned[Math.floor((cleaned.length-1)/2)],cleaned[cleaned.length-1]].join(' ');
+
+  out.textContent=result;
+  status.textContent='Short extract created. This is not an AI-generated summary yet.';
 };
 
 document.getElementById('translateBtn').onclick=async()=>{
- const text=document.getElementById('translateInput').value.trim(),status=document.getElementById('translateStatus'),out=document.getElementById('translation');
- if(!text){status.textContent='Paste text first.';return}
- if(text.length>450){status.textContent='For this free test, translate up to 450 characters at a time.';return}
- status.textContent='Translating…';
- try{const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=en|'+encodeURIComponent(document.getElementById('targetLang').value);
- const r=await fetch(url);if(!r.ok)throw new Error('Translation service unavailable');const data=await r.json();if(data.responseStatus!==200)throw new Error(data.responseDetails||'Translation unavailable');out.textContent=data.responseData.translatedText;status.textContent='Translation ready.'}
- catch(e){status.textContent='Translation failed: '+e.message}
-};
-document.getElementById('readTranslation').onclick=()=>speak(document.getElementById('translation').textContent,document.getElementById('translateStatus'));
+  const text=document.getElementById('translateInput').value.trim();
+  const status=document.getElementById('translateStatus');
+  const out=document.getElementById('translation');
 
-// Basic keyboard navigation for browser testing and glasses-style directional input.
+  if(!text) {
+    status.textContent='Paste text first.';
+    return;
+  }
+
+  if(text.length>450) {
+    status.textContent='For this free test, translate up to 450 characters at a time.';
+    return;
+  }
+
+  status.textContent='Translating…';
+
+  try {
+    const url='https://api.mymemory.translated.net/get?q='+
+      encodeURIComponent(text)+'&langpair=en|'+
+      encodeURIComponent(document.getElementById('targetLang').value);
+
+    const r=await fetch(url);
+    if(!r.ok) throw new Error('Translation service unavailable');
+
+    const data=await r.json();
+    if(data.responseStatus!==200) {
+      throw new Error(data.responseDetails||'Translation unavailable');
+    }
+
+    out.textContent=data.responseData.translatedText;
+    status.textContent='Translation ready.';
+  } catch(e) {
+    status.textContent='Translation failed: '+e.message;
+  }
+};
+
+document.getElementById('readTranslation').onclick=()=>{
+  speak(
+    document.getElementById('translation').textContent,
+    document.getElementById('translateStatus')
+  );
+};
+
+// LEFT AND RIGHT NAVIGATION FIX:
+// Only switch tabs when the user is at the very top of the page.
+// Elsewhere, left/right controls will not change tabs.
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){speechSynthesis.cancel();return}
- if(['ArrowLeft','ArrowRight'].includes(e.key)&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT'){
-  const i=tabs.findIndex(b=>b.classList.contains('active'));showTab(tabs[(i+(e.key==='ArrowRight'?1:3))%4].dataset.tab);e.preventDefault();
- }
+  if(e.key==='Escape') {
+    speechSynthesis.cancel();
+    return;
+  }
+
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight') {
+    const active=document.activeElement;
+    const typing=active &&
+      ['TEXTAREA','INPUT','SELECT'].includes(active.tagName);
+
+    if(typing) return;
+
+    if(window.scrollY<=8) {
+      const i=tabs.findIndex(b=>b.classList.contains('active'));
+      const next=(i+(e.key==='ArrowRight'?1:3))%tabs.length;
+      showTab(tabs[next].dataset.tab);
+    } else {
+      e.preventDefault();
+    }
+  }
 });
 </script>
 </body>
